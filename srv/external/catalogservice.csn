@@ -1,0 +1,504 @@
+{
+ "meta": {
+  "creator": "cds-dk 9.9.1"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "catalogservice.empbioSet": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "referenceid": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.ComputedDefaultValue": true
+    },
+    "employeeId": {
+     "key": true,
+     "type": "cds.Integer",
+     "notNull": true
+    },
+    "firstName": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "lastName": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "email": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "phoneNumber": {
+     "type": "cds.String",
+     "length": 20
+    },
+    "joinDate": {
+     "type": "cds.Date"
+    },
+    "jobId": {
+     "type": "cds.String",
+     "length": 10
+    },
+    "salary": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 2
+    },
+    "managerId": {
+     "type": "cds.Integer"
+    },
+    "departmentId": {
+     "type": "cds.Integer"
+    },
+    "maritalStatus": {
+     "type": "cds.Boolean"
+    },
+    "familyMember_details": {
+     "type": "cds.Association",
+     "target": "catalogservice.FamilyMembersSet",
+     "cardinality": {
+      "max": "*"
+     },
+     "keys": []
+    },
+    "employee_address": {
+     "type": "cds.Composition",
+     "target": "catalogservice.EmployeeAdressSet",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "employee_address",
+        "empcom"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ]
+    },
+    "training_details": {
+     "type": "cds.Composition",
+     "target": "catalogservice.trainingData",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "training_details",
+        "employee"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ]
+    },
+    "payroll_details": {
+     "type": "cds.Composition",
+     "target": "catalogservice.payrollData",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "payroll_details",
+        "employeeId"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ]
+    },
+    "payslip_details": {
+     "type": "cds.Composition",
+     "target": "catalogservice.payslipData",
+     "cardinality": {
+      "max": "*"
+     },
+     "on": [
+      {
+       "ref": [
+        "payslip_details",
+        "empId"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "$self"
+       ]
+      }
+     ]
+    }
+   },
+   "@UI.SelectionFields": [
+    "employeeId",
+    "phoneNumber",
+    "joinDate"
+   ],
+   "@UI.LineItem": [
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "employeeId"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "firstName"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "lastName"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "email"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "phoneNumber"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "joinDate"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "jobId"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "salary"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "managerId"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "departmentId"
+     }
+    },
+    {
+     "$Type": "UI.DataField",
+     "Value": {
+      "=": "maritalStatus"
+     }
+    }
+   ]
+  },
+  "catalogservice.FamilyMembersSet": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "refid": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.ComputedDefaultValue": true
+    },
+    "ItemempId": {
+     "type": "cds.Integer"
+    },
+    "familyMemberName": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "familyMemberRelation": {
+     "type": "cds.String",
+     "length": 50
+    },
+    "familyMemberAge": {
+     "type": "cds.Integer"
+    }
+   }
+  },
+  "catalogservice.EmployeeAdressSet": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "empAdressId": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.ComputedDefaultValue": true
+    },
+    "addressType": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "empHouseNo": {
+     "type": "cds.String",
+     "length": 10
+    },
+    "empStreet": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "empcity": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "empstate": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "empCountry": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "empzipcode": {
+     "type": "cds.String",
+     "length": 6
+    },
+    "empcom_referenceid": {
+     "type": "cds.UUID"
+    },
+    "empcom_employeeId": {
+     "type": "cds.Integer"
+    },
+    "empcom": {
+     "type": "cds.Association",
+     "target": "catalogservice.empbioSet",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "empcom",
+        "employeeId"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "empcom_employeeId"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "catalogservice.trainingData": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "trainingId": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.ComputedDefaultValue": true
+    },
+    "employee_referenceid": {
+     "type": "cds.UUID"
+    },
+    "employee_employeeId": {
+     "type": "cds.Integer"
+    },
+    "trainingName": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "trainingProvider": {
+     "type": "cds.String",
+     "length": 100
+    },
+    "trainingStartDate": {
+     "type": "cds.Date"
+    },
+    "trainingEndDate": {
+     "type": "cds.Date"
+    },
+    "trainingStatus": {
+     "type": "cds.String",
+     "length": 20
+    },
+    "employee": {
+     "type": "cds.Association",
+     "target": "catalogservice.empbioSet",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "employee",
+        "employeeId"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "employee_employeeId"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "catalogservice.payrollData": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "salaryId": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.ComputedDefaultValue": true
+    },
+    "employeeId_referenceid": {
+     "type": "cds.UUID"
+    },
+    "employeeId_employeeId": {
+     "type": "cds.Integer"
+    },
+    "basicSalary": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 2
+    },
+    "hra": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 2
+    },
+    "allowance": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 2
+    },
+    "deductions": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 2
+    },
+    "netSalary": {
+     "type": "cds.Decimal",
+     "precision": 10,
+     "scale": 2
+    },
+    "employeeId": {
+     "type": "cds.Association",
+     "target": "catalogservice.empbioSet",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "employeeId",
+        "employeeId"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "employeeId_employeeId"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "catalogservice.payslipData": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "payslipId": {
+     "key": true,
+     "type": "cds.UUID",
+     "notNull": true,
+     "@Core.ComputedDefaultValue": true
+    },
+    "empId_referenceid": {
+     "type": "cds.UUID"
+    },
+    "empId_employeeId": {
+     "type": "cds.Integer"
+    },
+    "paysalaryId": {
+     "type": "cds.UUID"
+    },
+    "payMonth": {
+     "type": "cds.String",
+     "length": 10
+    },
+    "payYear": {
+     "type": "cds.Integer"
+    },
+    "payStatus": {
+     "type": "cds.String",
+     "length": 10
+    },
+    "empId": {
+     "type": "cds.Association",
+     "target": "catalogservice.empbioSet",
+     "cardinality": {
+      "max": 1
+     },
+     "on": [
+      {
+       "ref": [
+        "empId",
+        "employeeId"
+       ]
+      },
+      "=",
+      {
+       "ref": [
+        "empId_employeeId"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "catalogservice": {
+   "kind": "service",
+   "@cds.external": true
+  }
+ }
+}

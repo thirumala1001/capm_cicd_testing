@@ -1,0 +1,6 @@
+### get the data from the service
+GET http://localhost:4004/odata/v4/testingsrv/
+
+### get the data from the service
+GET http://localhost:4004/odata/v4/testingsrv/testingempSet
+
