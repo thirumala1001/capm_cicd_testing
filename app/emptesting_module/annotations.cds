@@ -1,0 +1,1 @@
+using testingsrv as service from '../../srv/testsrv';

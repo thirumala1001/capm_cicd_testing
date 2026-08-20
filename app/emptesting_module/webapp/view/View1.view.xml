@@ -1,0 +1,27 @@
+<mvc:View controllerName="emptesting.emptestingmodule.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <!-- <Text text="Hi CBT's..." /> -->
+            <Table id="idmtable" items="{oJSModel>/}">
+                <columns>
+                    <Column>
+                        <Text text="Employye ID" />
+                    </Column>
+                    <Column>
+                        <Text text="Employee Name" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{oJSModel>employeeId}" />
+                            <Text text="{oJSModel>lastName}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

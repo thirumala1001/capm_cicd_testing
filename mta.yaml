@@ -1,0 +1,168 @@
+_schema-version: 3.3.0
+ID: second_capmdemo
+description: A simple CAP project.
+version: 1.0.0
+parameters:
+  deploy_mode: html5-repo
+  # added by 17/08/2026
+  enable-parallel-deployments: true
+modules:
+  # =========================
+  # CAP SERVICE
+  # =========================
+  - name: second_capmdemo-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      # - name: html5-apps-repo-host
+      - name: second_capmdemo-xsuaa
+      - name: second_capmdemo-db
+      - name: second_capmdemo-destination
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+      # added by 17/08/2026 if add this we lose the mta_archive and resources files
+      # build-result: resources
+  # =========================
+  # DB DEPLOYER
+  # =========================
+  - name: second_capmdemo-db-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: second_capmdemo-db
+    # added 17/08/2026
+    parameters:
+      buildpack: nodejs_buildpack
+  # added 17/08/2026
+  # =========================
+  # DESTINATION CONTENT
+  # =========================
+  - name: second_capmdemo-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: second_capmdemo-destination
+        parameters:
+          content-target: true
+      - name: second_capmdemo-repo-host
+        parameters:
+          service-key:
+            name: second_capmdemo-repo-host-key
+      - name: second_capmdemo-xsuaa
+        parameters:
+          service-key:
+            name: second_capmdemo-xsuaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: second_capmdemo-html5-repo
+              ServiceInstanceName: second_capmdemo-html5-service
+              ServiceKeyName: second_capmdemo-repo-host-key
+              sap.cloud.service: second_capmdemo
+            - Authentication: OAuth2UserTokenExchange
+              Name: second_capmdemo-xsuaa
+              ServiceInstanceName: second_capmdemo-xsuaa
+              ServiceKeyName: second_capmdemo-xsuaa-key
+              sap.cloud.service: second_capmdemo
+          existing_destinations_policy: update
+          # update
+    build-parameters:
+      no-source: true
+  # completed
+  # =========================
+  # HTML5 CONTENT
+  # =========================
+  - name: second_capmdemo-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: second_capmdemo-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        # changed on 19/08/2026
+        # - name: emptestingemptestingmodule
+        # change completed
+        - artifacts:
+            - emptestingemptestingmodule.zip
+          name: emptestingemptestingmodule
+          target-path: resources/
+  - name: emptestingemptestingmodule
+    type: html5
+    path: app/emptesting_module
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
+# =========================
+# RESOURCES
+# =========================
+resources:
+  # HDI
+  - name: second_capmdemo-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+      # XSUAA
+  - name: second_capmdemo-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+  # DESTINATION
+  - name: second_capmdemo-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        # changed to true insted of false in 17/08/2026
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+              - Authentication: NoAuthentication
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+                Name: srv-api
+                ProxyType: Internet
+                Type: HTTP
+                URL: ~{srv-api/srv-url}
+            existing_destinations_policy: update
+    requires:
+      - name: srv-api
+  # HTML5 REPOSITORY
+  - name: second_capmdemo-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: second_capmdemo-html5-service
+      service-plan: app-host
+      service-keys:
+        []
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

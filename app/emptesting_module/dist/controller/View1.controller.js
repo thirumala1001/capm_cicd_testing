@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],e=>{"use strict";return e.extend("emptesting.emptestingmodule.controller.View1",{onInit:function(){this.onLoadData()},onLoadData:async function(){var e=this.getOwnerComponent().getModel();var t=e.bindList("/testingempSet");var n=await t.requestContexts();var o=n.flatMap(function(e){var t=e.getObject();return Array.isArray(t)?t:[t]});var a=new sap.ui.model.json.JSONModel(o);this.getView().setModel(a,"oJSModel")}})});
+//# sourceMappingURL=View1.controller.js.map

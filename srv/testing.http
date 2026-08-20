@@ -1,6 +1,10 @@
 ### get the data from the service
-GET http://localhost:4004/odata/v4/testingsrv/
+GET http://localhost:46375/odata/v4/testingsrv/
 
 ### get the data from the service
-GET http://localhost:4004/odata/v4/testingsrv/testingempSet
+GET http://localhost:46375/odata/v4/testingsrv/testingempSet
+# Authorization: tirumala:Welcome@CBT if we use xsuaa then we need to give the user id and passward in the package.json file
 
+###
+# GET http://localhost:34565/odata/v4/testingsrv/testingempFamilySet
+# Authorization:tirumala Welcome@CBT
